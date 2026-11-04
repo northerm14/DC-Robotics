@@ -12,7 +12,7 @@ git clone https://github.com/northerm14/DC-Robotics.git
 cd DC-Robotics
 
 
-Install any IDE of your choosing:
+# Install any IDE of your choosing:
 
 https://www.jetbrains.com/idea/
 
@@ -20,9 +20,9 @@ https://code.visualstudio.com/?_exp_home=e855cfac50
 
 https://developer.android.com/studio
 
-Create a GitHub account and email the name of the account to jonathan.grife@dchs.com
+# Create a GitHub account and email the name of the account to jonathan.grife@dchs.com
 
-FTC uses JDK 17:
+# FTC uses JDK 17:
 
 https://adoptium.net/temurin/releases?version=17&os=any&arch=any
 
