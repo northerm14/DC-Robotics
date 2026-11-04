@@ -6,10 +6,10 @@ Install Git:
 https://git-scm.com/install/windows
 
 # Clone the repository to your machine
-git clone https://github.com
+git clone 
 
 # Move into the newly created project folder
-cd repo-name
+cd DC-Robotics
 
 
 Install any IDE of your choosing:
