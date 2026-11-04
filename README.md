@@ -1,15 +1,20 @@
 # DC-Robotics
 This is our repository for the 2026-27 FTC season for Durham Christian Robotics 
 
-Install Git: 
+# Install Git: 
 
 https://git-scm.com/install/windows
 
 # Clone the repository to your machine
 git clone https://github.com/northerm14/DC-Robotics.git
 
-# Move into the newly created project folder
+Move into the newly created project folder:
+
 cd DC-Robotics
+
+# Set your name and GitHub email for this specific repository
+git config user.name "Your GitHub Username"
+git config user.email "your-github-email@example.com"
 
 
 # Install any IDE of your choosing:
@@ -20,7 +25,9 @@ https://code.visualstudio.com/?_exp_home=e855cfac50
 
 https://developer.android.com/studio
 
-# Create a GitHub account and email the name of the account to jonathan.grife@dchs.com
+# Create a GitHub account and email the name of the account to:
+
+jonathan.grife@dchs.com
 
 # FTC uses JDK 17:
 
