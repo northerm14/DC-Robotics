@@ -1,6 +1,12 @@
 # DC-Robotics
 This is our repository for the 2026-27 FTC season for Durham Christian Robotics 
 
+Install any IDE of your choosing:
+
+https://www.jetbrains.com/idea/
+https://code.visualstudio.com/?_exp_home=e855cfac50
+https://developer.android.com/studio
+
 Create a GitHub account and email the name of the account to jonathan.grife@dchs.com
 
 FTC uses JDK 17:
