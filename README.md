@@ -1,6 +1,17 @@
 # DC-Robotics
 This is our repository for the 2026-27 FTC season for Durham Christian Robotics 
 
+Install Git: 
+
+https://git-scm.com/install/windows
+
+# Clone the repository to your machine
+git clone https://github.com
+
+# Move into the newly created project folder
+cd repo-name
+
+
 Install any IDE of your choosing:
 
 https://www.jetbrains.com/idea/
