@@ -1,0 +1,59 @@
+
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+
+@Autonomous(name = "Drive Forward", group = "Autonomous")
+
+public class autonomous_drive extends LinearOpMode {
+
+    // Declare drive motors
+    private DcMotor leftMotor;
+    private DcMotor rightMotor;
+
+    @Override
+    public void runOpMode() {
+
+        // Initialize motors using Control Hub configuration names
+        leftMotor = hardwareMap.get(DcMotor.class, "Lmotor");
+        rightMotor = hardwareMap.get(DcMotor.class, "Rmotor");
+
+        // Set motor directions
+        rightMotor.setDirection(DcMotor.Direction.REVERSE);
+
+        // Brake when motors stop
+        leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        // Display status
+        telemetry.addData("Status", "Ready to drive");
+        telemetry.addData("Left Motor", "Lmotor");
+        telemetry.addData("Right Motor", "Rmotor");
+        telemetry.update();
+
+        // Wait for PLAY
+        waitForStart();
+
+        if (opModeIsActive()) {
+
+            // Drive forward at 30% power
+            leftMotor.setPower(0.3);
+            rightMotor.setPower(0.3);
+
+            telemetry.addData("Status", "Driving forward");
+            telemetry.update();
+
+            // Initial timed movement test
+            sleep(1500);
+
+            // Stop both motors
+            leftMotor.setPower(0);
+            rightMotor.setPower(0);
+
+            telemetry.addData("Status", "Movement complete");
+            telemetry.update();
+        }
+    }
+}
