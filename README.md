@@ -19,7 +19,7 @@ git config user.name "Your GitHub Username"
 git config user.email "your-github-email@example.com"
 
 
-# Install any IDE of your choosing (I would recommend Jetbrains:
+# Install any IDE of your choosing (I would recommend Jetbrains):
 
 https://www.jetbrains.com/idea/
 
