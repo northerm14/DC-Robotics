@@ -34,10 +34,10 @@ public class autonomous_shoot extends LinearOpMode {
                 // Shoot ball at 87% power
                 shootMotor.setPower(0.87);
 
-                telemetry.addData("Status", "Driving forward");
+                telemetry.addData("Status", "Flywheel spinning...");
                 telemetry.update();
 
-                // Initial timed movement test
+                // Initial shoot test
                 sleep(1500);
 
                 // Stop shoot motor
