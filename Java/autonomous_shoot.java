@@ -12,7 +12,7 @@ public class autonomous_shoot extends LinearOpMode {
         private DcMotor shootMotor
 
 
-        @Override
+        //@Override
         public void runOpMode() {
 
             // Initialize motors using Control Hub configuration names, these need to be changed for the shoot

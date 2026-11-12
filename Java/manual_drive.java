@@ -21,14 +21,9 @@ public class manual_drive extends LinearOpMode {
     private DcMotor LMotor;
     private DcMotor RMotor;
     private DcMotor IntakeMotor;
-    private DcMotor FlywheelMotor;
+    private final manual_shoot flywheel = new manual_shoot();
 
     private Servo FlyServo;
-
-    private static final double FLYWHEEL_IDLE_POWER = 0.25;
-    private static final double FLYWHEEL_BOOST_POWER = 0.88;
-    private static final double FLYWHEEL_RAMP_RATE = 0.8;
-    private double flywheelPower = FLYWHEEL_IDLE_POWER;
 
     // Intake toggle variables
     private boolean intakeOn = false;
@@ -49,17 +44,13 @@ public class manual_drive extends LinearOpMode {
         LMotor = hardwareMap.get(DcMotor.class, "LMotor");
         RMotor = hardwareMap.get(DcMotor.class, "RMotor");
         IntakeMotor = hardwareMap.get(DcMotor.class, "IntakeMotor");
-        FlywheelMotor = hardwareMap.get(DcMotor.class, "FlywheelMotor");
+        flywheel.initialize(hardwareMap);
 
         FlyServo = hardwareMap.get(Servo.class, "FlyServo");
 
         // DRIVE SETUP
         LMotor.setDirection(DcMotor.Direction.FORWARD);
         RMotor.setDirection(DcMotor.Direction.REVERSE);
-
-        // FLYWHEEL SETUP
-        FlywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        FlywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         // SERVO SETUP
         FlyServo.setPosition(SERVO_DOWN);
@@ -68,8 +59,6 @@ public class manual_drive extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
-
-        long lastFlywheelUpdate = System.nanoTime();
 
         while (opModeIsActive()) {
 
@@ -106,25 +95,7 @@ public class manual_drive extends LinearOpMode {
 
             IntakeMotor.setPower(intakeOn ? -0.8 : 0.0);
 
-            // Hold A to ramp up; release it to return to idle power.
-            long now = System.nanoTime();
-            double elapsed = (now - lastFlywheelUpdate) / 1_000_000_000.0;
-            lastFlywheelUpdate = now;
-
-            if (gamepad2.b) {
-                flywheelPower = 0.0;
-            } else {
-                double targetFlywheelPower = gamepad2.a
-                        ? FLYWHEEL_BOOST_POWER
-                        : FLYWHEEL_IDLE_POWER;
-                double powerChange = FLYWHEEL_RAMP_RATE * elapsed;
-                if (flywheelPower < targetFlywheelPower) {
-                    flywheelPower = Math.min(flywheelPower + powerChange, targetFlywheelPower);
-                } else {
-                    flywheelPower = Math.max(flywheelPower - powerChange, targetFlywheelPower);
-                }
-            }
-            FlywheelMotor.setPower(flywheelPower);
+            flywheel.update(gamepad2.a, gamepad2.b, telemetry);
 
             // SERVO TOGGLE
 
@@ -148,11 +119,11 @@ public class manual_drive extends LinearOpMode {
             telemetry.addData("Left Motor", "%.2f", leftPower);
             telemetry.addData("Right Motor", "%.2f", rightPower);
             telemetry.addData("Intake", intakeOn ? "ON" : "OFF");
-            telemetry.addData("Flywheel Power", "%.2f", flywheelPower);
             telemetry.addData("Servo State", servoUp ? "UP" : "DOWN");
             telemetry.addData("Servo Position", "%.2f", FlyServo.getPosition());
 
             telemetry.update();
         }
+        flywheel.stop();
     }
 }
