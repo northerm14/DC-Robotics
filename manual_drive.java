@@ -16,7 +16,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name = "MaverickArcadeDrive", group = "TeleOp")
-public class MaverickArcadeDrive extends LinearOpMode {
+public class manual_drive extends LinearOpMode {
 
     private DcMotor LMotor;
     private DcMotor RMotor;
@@ -25,9 +25,10 @@ public class MaverickArcadeDrive extends LinearOpMode {
 
     private Servo FlyServo;
 
-    // Flywheel toggle variables
-    private boolean flywheelOn = false;
-    private boolean aPressedLast = false;
+    private static final double FLYWHEEL_IDLE_POWER = 0.25;
+    private static final double FLYWHEEL_BOOST_POWER = 0.88;
+    private static final double FLYWHEEL_RAMP_RATE = 0.8;
+    private double flywheelPower = FLYWHEEL_IDLE_POWER;
 
     // Intake toggle variables
     private boolean intakeOn = false;
@@ -68,6 +69,8 @@ public class MaverickArcadeDrive extends LinearOpMode {
 
         waitForStart();
 
+        long lastFlywheelUpdate = System.nanoTime();
+
         while (opModeIsActive()) {
 
             // ONE-STICK ARCADE DRIVE
@@ -103,22 +106,25 @@ public class MaverickArcadeDrive extends LinearOpMode {
 
             IntakeMotor.setPower(intakeOn ? -0.8 : 0.0);
 
-            // FLYWHEEL TOGGLE
-
-            if (gamepad2.a && !aPressedLast) {
-                flywheelOn = !flywheelOn;
-            }
-
-            aPressedLast = gamepad2.a;
-
-            FlywheelMotor.setPower(flywheelOn ? 0.88 : 0.0);
-
-            // EMERGENCY FLYWHEEL OFF
+            // Hold A to ramp up; release it to return to idle power.
+            long now = System.nanoTime();
+            double elapsed = (now - lastFlywheelUpdate) / 1_000_000_000.0;
+            lastFlywheelUpdate = now;
 
             if (gamepad2.b) {
-                flywheelOn = false;
-                FlywheelMotor.setPower(0.0);
+                flywheelPower = 0.0;
+            } else {
+                double targetFlywheelPower = gamepad2.a
+                        ? FLYWHEEL_BOOST_POWER
+                        : FLYWHEEL_IDLE_POWER;
+                double powerChange = FLYWHEEL_RAMP_RATE * elapsed;
+                if (flywheelPower < targetFlywheelPower) {
+                    flywheelPower = Math.min(flywheelPower + powerChange, targetFlywheelPower);
+                } else {
+                    flywheelPower = Math.max(flywheelPower - powerChange, targetFlywheelPower);
+                }
             }
+            FlywheelMotor.setPower(flywheelPower);
 
             // SERVO TOGGLE
 
@@ -142,7 +148,7 @@ public class MaverickArcadeDrive extends LinearOpMode {
             telemetry.addData("Left Motor", "%.2f", leftPower);
             telemetry.addData("Right Motor", "%.2f", rightPower);
             telemetry.addData("Intake", intakeOn ? "ON" : "OFF");
-            telemetry.addData("Flywheel", flywheelOn ? "ON" : "OFF");
+            telemetry.addData("Flywheel Power", "%.2f", flywheelPower);
             telemetry.addData("Servo State", servoUp ? "UP" : "DOWN");
             telemetry.addData("Servo Position", "%.2f", FlyServo.getPosition());
 
