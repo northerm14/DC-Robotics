@@ -22,13 +22,15 @@ public class autonomous_drive extends LinearOpMode {
     // Declare drive motors
     private DcMotor leftMotor;
     private DcMotor rightMotor;
+    private final autonomous_intake intake = new autonomous_intake();
 
-    //@Override
+    @Override
     public void runOpMode() {
 
         // Initialize motors using Control Hub configuration names
         leftMotor = hardwareMap.get(DcMotor.class, "Lmotor");
         rightMotor = hardwareMap.get(DcMotor.class, "Rmotor");
+        intake.initialize(hardwareMap);
 
         // Set motor directions
         rightMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -49,6 +51,7 @@ public class autonomous_drive extends LinearOpMode {
         if (opModeIsActive()) {
 
             // Drive forward at 30% power
+            intake.startIntaking();
             leftMotor.setPower(0.3);
             rightMotor.setPower(0.3);
 
@@ -61,9 +64,13 @@ public class autonomous_drive extends LinearOpMode {
             // Stop both motors
             leftMotor.setPower(0);
             rightMotor.setPower(0);
+            intake.stop();
 
             telemetry.addData("Status", "Movement complete");
             telemetry.update();
         }
+        intake.stop();
+        leftMotor.setPower(0.0);
+        rightMotor.setPower(0.0);
     }
 }

@@ -41,10 +41,10 @@ public class autonomous_shoot extends LinearOpMode {
                 sleep(1500);
 
                 // Stop shoot motor
-                shooMotor.setPower(0);
+                shootMotor.setPower(0);
 
 
-                telemetry.addData("Status", "Movement complete");
+                telemetry.addData("Status", "Shoot Complete");
                 telemetry.update();
             }
 

@@ -20,14 +20,10 @@ public class manual_drive extends LinearOpMode {
 
     private DcMotor LMotor;
     private DcMotor RMotor;
-    private DcMotor IntakeMotor;
     private final manual_shoot flywheel = new manual_shoot();
+    private final manual_intake intake = new manual_intake();
 
     private Servo FlyServo;
-
-    // Intake toggle variables
-    private boolean intakeOn = false;
-    private boolean rightBumperLast = false;
 
     // Servo toggle variables
     private boolean servoUp = false;
@@ -43,7 +39,7 @@ public class manual_drive extends LinearOpMode {
         // HARDWARE MAPPING
         LMotor = hardwareMap.get(DcMotor.class, "LMotor");
         RMotor = hardwareMap.get(DcMotor.class, "RMotor");
-        IntakeMotor = hardwareMap.get(DcMotor.class, "IntakeMotor");
+        intake.initialize(hardwareMap);
         flywheel.initialize(hardwareMap);
 
         FlyServo = hardwareMap.get(Servo.class, "FlyServo");
@@ -85,16 +81,7 @@ public class manual_drive extends LinearOpMode {
             LMotor.setPower(leftPower * speedFactor);
             RMotor.setPower(rightPower * speedFactor);
 
-            // INTAKE TOGGLE
-
-            if (gamepad2.right_bumper && !rightBumperLast) {
-                intakeOn = !intakeOn;
-            }
-
-            rightBumperLast = gamepad2.right_bumper;
-
-            IntakeMotor.setPower(intakeOn ? -0.8 : 0.0);
-
+            intake.update(gamepad2.right_bumper, telemetry);
             flywheel.update(gamepad2.a, gamepad2.b, telemetry);
 
             // SERVO TOGGLE
@@ -118,12 +105,12 @@ public class manual_drive extends LinearOpMode {
 
             telemetry.addData("Left Motor", "%.2f", leftPower);
             telemetry.addData("Right Motor", "%.2f", rightPower);
-            telemetry.addData("Intake", intakeOn ? "ON" : "OFF");
             telemetry.addData("Servo State", servoUp ? "UP" : "DOWN");
             telemetry.addData("Servo Position", "%.2f", FlyServo.getPosition());
 
             telemetry.update();
         }
+        intake.stop();
         flywheel.stop();
     }
 }
