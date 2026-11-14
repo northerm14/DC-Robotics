@@ -1,0 +1,116 @@
+/* package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+
+    public class manual_shoot extends teleOP
+
+ */
+
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
+
+@TeleOp(name = "MaverickArcadeDrive", group = "TeleOp")
+public class manual_drive extends LinearOpMode {
+
+    private DcMotor LMotor;
+    private DcMotor RMotor;
+    private final manual_shoot flywheel = new manual_shoot();
+    private final manual_intake intake = new manual_intake();
+
+    private Servo FlyServo;
+
+    // Servo toggle variables
+    private boolean servoUp = false;
+    private boolean triggerPressedLast = false;
+
+    // Servo Positions
+    private static final double SERVO_DOWN = 0.00;
+    private static final double SERVO_UP = 0.20;
+
+    @Override
+    public void runOpMode() {
+
+        // HARDWARE MAPPING
+        LMotor = hardwareMap.get(DcMotor.class, "LMotor");
+        RMotor = hardwareMap.get(DcMotor.class, "RMotor");
+        intake.initialize(hardwareMap);
+        flywheel.initialize(hardwareMap);
+
+        FlyServo = hardwareMap.get(Servo.class, "FlyServo");
+
+        // DRIVE SETUP
+        LMotor.setDirection(DcMotor.Direction.FORWARD);
+        RMotor.setDirection(DcMotor.Direction.REVERSE);
+
+        // SERVO SETUP
+        FlyServo.setPosition(SERVO_DOWN);
+
+        telemetry.addLine("Ready!");
+        telemetry.update();
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+
+            // ONE-STICK ARCADE DRIVE
+
+            double drive = gamepad1.left_stick_y;
+            double turn = gamepad1.left_stick_x * 0.7;
+
+            double leftPower = drive + turn;
+            double rightPower = drive - turn;
+
+            double max = Math.max(
+                    Math.abs(leftPower),
+                    Math.abs(rightPower));
+
+            if (max > 1.0) {
+                leftPower /= max;
+                rightPower /= max;
+            }
+
+            double speedFactor =
+                    gamepad1.right_stick_button ? 0.4 : 1.0;
+
+            LMotor.setPower(leftPower * speedFactor);
+            RMotor.setPower(rightPower * speedFactor);
+
+            intake.update(gamepad2.right_bumper, telemetry);
+            flywheel.update(gamepad2.a, gamepad2.b, telemetry);
+
+            // SERVO TOGGLE
+
+            boolean triggerPressed = gamepad2.right_trigger > 0.2;
+
+            if (triggerPressed && !triggerPressedLast) {
+
+                servoUp = !servoUp;
+
+                if (servoUp) {
+                    FlyServo.setPosition(SERVO_UP);
+                } else {
+                    FlyServo.setPosition(SERVO_DOWN);
+                }
+            }
+
+            triggerPressedLast = triggerPressed;
+
+            // TELEMETRY
+
+            telemetry.addData("Left Motor", "%.2f", leftPower);
+            telemetry.addData("Right Motor", "%.2f", rightPower);
+            telemetry.addData("Servo State", servoUp ? "UP" : "DOWN");
+            telemetry.addData("Servo Position", "%.2f", FlyServo.getPosition());
+
+            telemetry.update();
+        }
+        intake.stop();
+        flywheel.stop();
+    }
+}

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 public class autonomous_intake extends LinearOpMode {
 
@@ -30,9 +31,5 @@ public class autonomous_intake extends LinearOpMode {
             IntakeMotor.setPower(0.0);
         }
     }
-    private void reverse() {
-        if (IntakeMotor.setPower !=0.0) {
 
-        }
-    }
 }
