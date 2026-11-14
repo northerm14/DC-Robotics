@@ -9,17 +9,17 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 public class autonomous_shoot extends LinearOpMode {
 
         //declare shoot motors, these will be changed when i find out what the shoot motors actually are
-        private DcMotor shootMotor
+        private DcMotor FlywheelMotor;
 
 
         //@Override
         public void runOpMode() {
 
             // Initialize motors using Control Hub configuration names, these need to be changed for the shoot
-            shootMotor = hardwareMap.get(DcMotor.class, "Smotor");
+            FlywheelMotor = hardwareMap.get(DcMotor.class, "FlywheelMotor");
 
             // Brake when motors stop
-            shootMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            FlywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
             // Display status
             telemetry.addData("Status", "Ready to Shoot");
@@ -32,7 +32,7 @@ public class autonomous_shoot extends LinearOpMode {
             if (opModeIsActive()) {
 
                 // Shoot ball at 87% power
-                shootMotor.setPower(0.87);
+                FlywheelMotor.setPower(0.87);
 
                 telemetry.addData("Status", "Flywheel spinning...");
                 telemetry.update();
@@ -41,7 +41,7 @@ public class autonomous_shoot extends LinearOpMode {
                 sleep(1500);
 
                 // Stop shoot motor
-                shootMotor.setPower(0);
+                FlywheelMotor.setPower(0);
 
 
                 telemetry.addData("Status", "Shoot Complete");

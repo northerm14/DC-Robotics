@@ -28,8 +28,8 @@ public class autonomous_drive extends LinearOpMode {
     public void runOpMode() {
 
         // Initialize motors using Control Hub configuration names
-        leftMotor = hardwareMap.get(DcMotor.class, "Lmotor");
-        rightMotor = hardwareMap.get(DcMotor.class, "Rmotor");
+        leftMotor = hardwareMap.get(DcMotor.class, "LMotor");
+        rightMotor = hardwareMap.get(DcMotor.class, "RMotor");
         intake.initialize(hardwareMap);
 
         // Set motor directions
@@ -41,8 +41,8 @@ public class autonomous_drive extends LinearOpMode {
 
         // Display status
         telemetry.addData("Status", "Ready to drive");
-        telemetry.addData("Left Motor", "Lmotor");
-        telemetry.addData("Right Motor", "Rmotor");
+        telemetry.addData("Left Motor", "LMotor");
+        telemetry.addData("Right Motor", "RMotor");
         telemetry.update();
 
         // Wait for PLAY
