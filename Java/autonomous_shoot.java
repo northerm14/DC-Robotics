@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-// the motor needs to be set to 87% power, keep in mind
+// the motor needs to be set to 87% power, keep in mind.
 
 @Autonomous(name = "Shoot", group = "Autonomous")
 public class autonomous_shoot extends LinearOpMode {
