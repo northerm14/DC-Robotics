@@ -15,7 +15,7 @@ public class autonomous_intake extends LinearOpMode {
     public void initialize(HardwareMap hardwareMap) {
         IntakeMotor = hardwareMap.get(DcMotor.class, "IntakeMotor");
         IntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        IntakeMotor.setPower(0.0);
+        IntakeMotor.setPower =
     }
 
     public void startIntaking() {
@@ -26,7 +26,7 @@ public class autonomous_intake extends LinearOpMode {
         IntakeMotor.setPower(REVERSE_POWER);
     }
 
-    public void stop() {
+    //public void stop() {
         if (IntakeMotor != null) {
             IntakeMotor.setPower(0.0);
         }
