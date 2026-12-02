@@ -4,3 +4,5 @@ PROJECT DETAILS: This project is for writing code for an FTC biobuzz challenge, 
 code that can run the bot by itself, and manual code that takes input from a controller to control the bot. the bot needs to drive, 
 intake balls, and shoot those balls into a hive to tip it. names for motors and hardware can be found within "/Java (new bot)/Hardware.java"
 although this may change later.
+
+code is intended for FTC OnBot Java, use FTC OpModes rather than a desktop main method, verify hardware names against the configured robot, and be clear when the local build can’t validate code because the FTC SDK isn’t present.
