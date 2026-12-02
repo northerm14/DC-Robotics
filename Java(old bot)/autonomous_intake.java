@@ -2,10 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-public class autonomous_intake extends LinearOpMode {
+public class autonomous_intake {
 
     private static final double INTAKE_POWER = -0.8;
     private static final double REVERSE_POWER = 0.8;
@@ -15,7 +13,7 @@ public class autonomous_intake extends LinearOpMode {
     public void initialize(HardwareMap hardwareMap) {
         IntakeMotor = hardwareMap.get(DcMotor.class, "IntakeMotor");
         IntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        IntakeMotor.setPower =
+        IntakeMotor.setPower(0.0);
     }
 
     public void startIntaking() {
@@ -26,7 +24,7 @@ public class autonomous_intake extends LinearOpMode {
         IntakeMotor.setPower(REVERSE_POWER);
     }
 
-    //public void stop() {
+    public void stop() {
         if (IntakeMotor != null) {
             IntakeMotor.setPower(0.0);
         }
