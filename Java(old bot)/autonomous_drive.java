@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
@@ -16,7 +17,7 @@ rightMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
  */
 
 @Autonomous(name = "Drive Forward", group = "Autonomous")
-
+@Disabled
 public class autonomous_drive extends LinearOpMode {
 
     // Declare drive motors
