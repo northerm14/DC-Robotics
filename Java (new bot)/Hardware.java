@@ -20,7 +20,7 @@ public class Hardware {
         rightFrontMotor = hardwareMap.get(DcMotor.class, "RF");
         intakeMotor = hardwareMap.get(DcMotor.class, "IntakeMotor");
         shootMotor = hardwareMap.tryGet(DcMotor.class, "FlywheelMotor");
-        flyServo = hardwareMap.get(Servo.class, "FlyServo");
+        flyServo = hardwareMap.tryGet(Servo.class, "FlyServo");
 
         leftRearMotor.setDirection(DcMotor.Direction.FORWARD);
         leftFrontMotor.setDirection(DcMotor.Direction.FORWARD);
