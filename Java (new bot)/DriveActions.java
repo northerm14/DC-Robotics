@@ -7,8 +7,13 @@ public final class DriveActions {
     }
 
     public static void setDrivePower(Hardware robot, double leftPower, double rightPower) {
-        robot.leftMotor.setPower(clipPower(leftPower));
-        robot.rightMotor.setPower(clipPower(rightPower));
+        double clippedLeftPower = clipPower(leftPower);
+        double clippedRightPower = clipPower(rightPower);
+
+        robot.leftRearMotor.setPower(clippedLeftPower);
+        robot.leftFrontMotor.setPower(clippedLeftPower);
+        robot.rightRearMotor.setPower(clippedRightPower);
+        robot.rightFrontMotor.setPower(clippedRightPower);
     }
 
     public static void driveForTime(
@@ -30,8 +35,10 @@ public final class DriveActions {
     }
 
     public static void stopDrive(Hardware robot) {
-        robot.leftMotor.setPower(0.0);
-        robot.rightMotor.setPower(0.0);
+        robot.leftRearMotor.setPower(0.0);
+        robot.leftFrontMotor.setPower(0.0);
+        robot.rightRearMotor.setPower(0.0);
+        robot.rightFrontMotor.setPower(0.0);
     }
 
     public static void stopAll(Hardware robot) {

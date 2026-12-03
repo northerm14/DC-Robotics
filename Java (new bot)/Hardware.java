@@ -5,28 +5,38 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Hardware {
-    public DcMotor leftMotor;
-    public DcMotor rightMotor;
+    public DcMotor leftRearMotor;
+    public DcMotor leftFrontMotor;
+    public DcMotor rightRearMotor;
+    public DcMotor rightFrontMotor;
     public DcMotor intakeMotor;
     public DcMotor shootMotor;
     public Servo flyServo;
 
     public void init(HardwareMap hardwareMap) {
-        leftMotor = hardwareMap.get(DcMotor.class, "LMotor");
-        rightMotor = hardwareMap.get(DcMotor.class, "RMotor");
+        leftRearMotor = hardwareMap.get(DcMotor.class, "LR");
+        leftFrontMotor = hardwareMap.get(DcMotor.class, "LF");
+        rightRearMotor = hardwareMap.get(DcMotor.class, "RR");
+        rightFrontMotor = hardwareMap.get(DcMotor.class, "RF");
         intakeMotor = hardwareMap.get(DcMotor.class, "IntakeMotor");
         shootMotor = hardwareMap.get(DcMotor.class, "FlywheelMotor");
         flyServo = hardwareMap.get(Servo.class, "FlyServo");
 
-        leftMotor.setDirection(DcMotor.Direction.FORWARD);
-        rightMotor.setDirection(DcMotor.Direction.REVERSE);
+        leftRearMotor.setDirection(DcMotor.Direction.FORWARD);
+        leftFrontMotor.setDirection(DcMotor.Direction.FORWARD);
+        rightRearMotor.setDirection(DcMotor.Direction.REVERSE);
+        rightFrontMotor.setDirection(DcMotor.Direction.REVERSE);
 
-        leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftRearMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftFrontMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightRearMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightFrontMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        leftMotor.setPower(0.0);
-        rightMotor.setPower(0.0);
+        leftRearMotor.setPower(0.0);
+        leftFrontMotor.setPower(0.0);
+        rightRearMotor.setPower(0.0);
+        rightFrontMotor.setPower(0.0);
         intakeMotor.setPower(0.0);
         shootMotor.setPower(0.0);
     }
