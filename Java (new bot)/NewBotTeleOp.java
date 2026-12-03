@@ -20,6 +20,9 @@ public class NewBotTeleOp extends LinearOpMode {
         robot.flyServo.setPosition(SERVO_DOWN);
 
         telemetry.addLine("Ready");
+        telemetry.addData(
+                "Flywheel",
+                robot.shootMotor == null ? "Not found - shooter disabled" : "Ready");
         telemetry.update();
         waitForStart();
 
@@ -39,7 +42,9 @@ public class NewBotTeleOp extends LinearOpMode {
                 DriveActions.setDrivePower(robot, leftPower, rightPower);
 
                 robot.intakeMotor.setPower(gamepad2.right_bumper ? INTAKE_POWER : 0.0);
-                robot.shootMotor.setPower(gamepad2.b ? 0.0 : gamepad2.a ? SHOOTER_POWER : 0.0);
+                if (robot.shootMotor != null) {
+                    robot.shootMotor.setPower(gamepad2.b ? 0.0 : gamepad2.a ? SHOOTER_POWER : 0.0);
+                }
 
                 boolean triggerPressed = gamepad2.right_trigger > 0.2;
                 if (triggerPressed && !triggerPressedLast) {
@@ -50,7 +55,11 @@ public class NewBotTeleOp extends LinearOpMode {
 
                 telemetry.addData("Drive", "L %.2f  R %.2f", leftPower, rightPower);
                 telemetry.addData("Intake", gamepad2.right_bumper ? "ON" : "OFF");
-                telemetry.addData("Shooter", gamepad2.b ? "OFF" : gamepad2.a ? "ON" : "OFF");
+                telemetry.addData(
+                        "Shooter",
+                        robot.shootMotor == null
+                                ? "Not configured"
+                                : gamepad2.b ? "OFF" : gamepad2.a ? "ON" : "OFF");
                 telemetry.addData("Servo", servoUp ? "UP" : "DOWN");
                 telemetry.update();
             }

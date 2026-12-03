@@ -44,7 +44,9 @@ public final class DriveActions {
     public static void stopAll(Hardware robot) {
         stopDrive(robot);
         robot.intakeMotor.setPower(0.0);
-        robot.shootMotor.setPower(0.0);
+        if (robot.shootMotor != null) {
+            robot.shootMotor.setPower(0.0);
+        }
     }
 
     private static double clipPower(double power) {

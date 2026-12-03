@@ -18,6 +18,9 @@ public class AutoRed extends LinearOpMode {
         telemetry.addData("Status", "Ready - timed drive");
         telemetry.addData("Drive power", "%.1f", DRIVE_POWER);
         telemetry.addData("Drive time", "%d ms", DRIVE_TIME_MS);
+        telemetry.addData(
+                "Flywheel",
+                robot.shootMotor == null ? "Not found - skipped" : "Ready");
         telemetry.update();
 
         waitForStart();
