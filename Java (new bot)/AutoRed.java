@@ -7,7 +7,9 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 public class AutoRed extends LinearOpMode {
     private final Hardware robot = new Hardware();
     private static final double DRIVE_POWER = 0.3;
-    private static final long DRIVE_TIME_MS = 1500;
+    private static final long DRIVE_TIME_MS = 3000;
+    private static final double TURN_POWER = 0.25;
+    private static final long TURN_360_TIME_MS = 0;
 
     @Override
     public void runOpMode() {
@@ -24,6 +26,16 @@ public class AutoRed extends LinearOpMode {
             if (opModeIsActive()) {
                 robot.intakeMotor.setPower(-0.8);
                 DriveActions.driveForTime(this, robot, DRIVE_POWER, DRIVE_POWER, DRIVE_TIME_MS);
+
+                robot.intakeMotor.setPower(0.0);
+                if (opModeIsActive() && TURN_360_TIME_MS > 0) {
+                    DriveActions.driveForTime(
+                            this,
+                            robot,
+                            TURN_POWER,
+                            -TURN_POWER,
+                            TURN_360_TIME_MS);
+                }
             }
         } finally {
             DriveActions.stopAll(robot);
