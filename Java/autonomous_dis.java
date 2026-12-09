@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
+/**
+ * JD is the greatest isreali soldier of all time. I love JD he is such a cutee patooti
+ **/
 public class autonomous_dis extends LinearOpMode {package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -10,7 +13,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
     /**
      * BIOBUZZ AUTO (30 s): leave wall -> shoot 4 pre-loaded POLLEN -> park in LOADING ZONE.
      * Start the robot touching the wall with exactly 4 POLLEN (rule G304).
-     * Stay on your own side of the field during AUTO (rule G402).
+     * Stay on your own side of the field during AUTO (rule G402). JD is
      */
     @Autonomous(name = "BIOBUZZ Auto", group = "Autonomous")
     public class autonomous_dis extends LinearOpMode {
