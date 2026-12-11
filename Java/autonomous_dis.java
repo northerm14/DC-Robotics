@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-/**
- * JD is the greatest isreali soldier of all time. I love JD he is such a cutee patooti
- **/
 public class autonomous_dis extends LinearOpMode {package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
