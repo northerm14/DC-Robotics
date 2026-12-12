@@ -33,18 +33,15 @@ public class NewBotTeleOp extends LinearOpMode {
 
         try {
             while (opModeIsActive()) {
-                double drive = -gamepad1.left_stick_y;
-                double turn = gamepad1.left_stick_x * 0.7;
+                double forward = -gamepad1.left_stick_y;
+                double strafe = gamepad1.left_stick_x;
+                double turn = gamepad1.right_stick_x * 0.7;
                 double speedFactor = gamepad1.right_stick_button ? 0.4 : 1.0;
 
-                double leftPower = (drive + turn) * speedFactor;
-                double rightPower = (drive - turn) * speedFactor;
-                double maxPower = Math.max(Math.abs(leftPower), Math.abs(rightPower));
-                if (maxPower > 1.0) {
-                    leftPower /= maxPower;
-                    rightPower /= maxPower;
-                }
-                DriveActions.setDrivePower(robot, leftPower, rightPower);
+                forward *= speedFactor;
+                strafe *= speedFactor;
+                turn *= speedFactor;
+                DriveActions.setMecanumPower(robot, forward, strafe, turn);
 
                 robot.intakeMotor.setPower(gamepad2.right_bumper ? INTAKE_POWER : 0.0);
                 if (robot.shootMotor != null) {
@@ -58,7 +55,12 @@ public class NewBotTeleOp extends LinearOpMode {
                 }
                 triggerPressedLast = triggerPressed;
 
-                telemetry.addData("Drive", "L %.2f  R %.2f", leftPower, rightPower);
+                telemetry.addData(
+                        "Drive",
+                        "F %.2f  S %.2f  T %.2f",
+                        forward,
+                        strafe,
+                        turn);
                 telemetry.addData("Intake", gamepad2.right_bumper ? "ON" : "OFF");
                 telemetry.addData(
                         "Shooter",
