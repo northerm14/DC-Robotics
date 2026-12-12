@@ -1,5 +1,5 @@
 # DC-Robotics
-This is our repository for the 2026-27 FTC season for Durham Christian Robotics 
+This is our repository for the 2026-27 FTC season for the ZipTide team
 
 # Install Git: 
 
