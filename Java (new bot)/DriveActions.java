@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 public final class DriveActions {
     public static final double DRIVE_COUNTS_PER_INCH =
             537.6 / (Math.PI * 3.75);
+    public static final double STRAFE_COUNTS_PER_INCH =
+            DRIVE_COUNTS_PER_INCH;
 
     private DriveActions() {
     }
@@ -17,6 +19,28 @@ public final class DriveActions {
         robot.leftFrontMotor.setPower(clippedLeftPower);
         robot.rightRearMotor.setPower(clippedRightPower);
         robot.rightFrontMotor.setPower(clippedRightPower);
+    }
+
+    public static void setMecanumPower(
+            Hardware robot,
+            double forward,
+            double strafe,
+            double turn) {
+        double leftFrontPower = forward + strafe + turn;
+        double leftRearPower = forward - strafe + turn;
+        double rightFrontPower = forward - strafe - turn;
+        double rightRearPower = forward + strafe - turn;
+
+        double maxPower = Math.max(
+                1.0,
+                Math.max(
+                        Math.max(Math.abs(leftFrontPower), Math.abs(leftRearPower)),
+                        Math.max(Math.abs(rightFrontPower), Math.abs(rightRearPower))));
+
+        robot.leftFrontMotor.setPower(leftFrontPower / maxPower);
+        robot.leftRearMotor.setPower(leftRearPower / maxPower);
+        robot.rightFrontMotor.setPower(rightFrontPower / maxPower);
+        robot.rightRearMotor.setPower(rightRearPower / maxPower);
     }
 
     public static boolean driveDistance(
@@ -36,7 +60,62 @@ public final class DriveActions {
             throw new IllegalArgumentException("Invalid encoder drive parameters");
         }
 
-        setTargetPositions(robot, leftDistanceInches, rightDistanceInches);
+        return driveWheelDistances(
+                opMode,
+                robot,
+                leftDistanceInches,
+                leftDistanceInches,
+                rightDistanceInches,
+                rightDistanceInches,
+                DRIVE_COUNTS_PER_INCH,
+                power,
+                timeoutSeconds);
+    }
+
+    public static boolean strafeDistance(
+            LinearOpMode opMode,
+            Hardware robot,
+            double distanceInches,
+            double power,
+            double timeoutSeconds) {
+        if (!isFinite(distanceInches)
+                || !isFinite(power)
+                || !isFinite(timeoutSeconds)
+                || power <= 0.0
+                || power > 1.0
+                || timeoutSeconds <= 0.0) {
+            throw new IllegalArgumentException("Invalid encoder strafe parameters");
+        }
+
+        return driveWheelDistances(
+                opMode,
+                robot,
+                -distanceInches,
+                distanceInches,
+                distanceInches,
+                -distanceInches,
+                STRAFE_COUNTS_PER_INCH,
+                power,
+                timeoutSeconds);
+    }
+
+    private static boolean driveWheelDistances(
+            LinearOpMode opMode,
+            Hardware robot,
+            double leftRearDistanceInches,
+            double leftFrontDistanceInches,
+            double rightRearDistanceInches,
+            double rightFrontDistanceInches,
+            double countsPerInch,
+            double power,
+            double timeoutSeconds) {
+        setTargetPositions(
+                robot,
+                leftRearDistanceInches,
+                leftFrontDistanceInches,
+                rightRearDistanceInches,
+                rightFrontDistanceInches,
+                countsPerInch);
         setDriveMode(robot, com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_TO_POSITION);
 
         double clippedPower = clipPower(power);
@@ -60,21 +139,53 @@ public final class DriveActions {
         }
     }
 
+    public static boolean turnDegrees(
+            LinearOpMode opMode,
+            Hardware robot,
+            double degrees,
+            double effectiveTurnWidthInches,
+            double power,
+            double timeoutSeconds) {
+        if (!isFinite(degrees)
+                || !isFinite(effectiveTurnWidthInches)
+                || effectiveTurnWidthInches <= 0.0) {
+            throw new IllegalArgumentException("Invalid turn parameters");
+        }
+
+        double wheelTravelInches =
+                Math.PI * effectiveTurnWidthInches * degrees / 360.0;
+        return driveDistance(
+                opMode,
+                robot,
+                -wheelTravelInches,
+                wheelTravelInches,
+                power,
+                timeoutSeconds);
+    }
+
     private static void setTargetPositions(
             Hardware robot,
-            double leftDistanceInches,
-            double rightDistanceInches) {
-        robot.leftRearMotor.setTargetPosition(targetPosition(robot.leftRearMotor, leftDistanceInches));
-        robot.leftFrontMotor.setTargetPosition(targetPosition(robot.leftFrontMotor, leftDistanceInches));
-        robot.rightRearMotor.setTargetPosition(targetPosition(robot.rightRearMotor, rightDistanceInches));
-        robot.rightFrontMotor.setTargetPosition(targetPosition(robot.rightFrontMotor, rightDistanceInches));
+            double leftRearDistanceInches,
+            double leftFrontDistanceInches,
+            double rightRearDistanceInches,
+            double rightFrontDistanceInches,
+            double countsPerInch) {
+        robot.leftRearMotor.setTargetPosition(
+                targetPosition(robot.leftRearMotor, leftRearDistanceInches, countsPerInch));
+        robot.leftFrontMotor.setTargetPosition(
+                targetPosition(robot.leftFrontMotor, leftFrontDistanceInches, countsPerInch));
+        robot.rightRearMotor.setTargetPosition(
+                targetPosition(robot.rightRearMotor, rightRearDistanceInches, countsPerInch));
+        robot.rightFrontMotor.setTargetPosition(
+                targetPosition(robot.rightFrontMotor, rightFrontDistanceInches, countsPerInch));
     }
 
     private static int targetPosition(
             com.qualcomm.robotcore.hardware.DcMotor motor,
-            double distanceInches) {
+            double distanceInches,
+            double countsPerInch) {
         double target = motor.getCurrentPosition()
-                + distanceInches * DRIVE_COUNTS_PER_INCH;
+                + distanceInches * countsPerInch;
         if (target < Integer.MIN_VALUE || target > Integer.MAX_VALUE) {
             throw new IllegalArgumentException("Encoder target is outside the supported range");
         }
